@@ -8,6 +8,7 @@ use HumidAir\Support\RootFinder;
 use Iapws95\Constants as WaterConstants;
 use Iapws95\Exceptions\OutOfRangeException as WaterOutOfRangeException;
 use Iapws95\Water;
+use IapwsIce\Ice;
 
 /**
  * Equilibrium of humid air with liquid water or ice, G8-10 Eqs. (12) and (13).
@@ -104,8 +105,8 @@ final class Saturation
         $ice = null;
 
         if ($temperature < WaterConstants::TRIPLE_POINT_TEMPERATURE) {
-            [$gibbs, $enthalpy] = Ice::properties(1e6 * $pressure, $temperature);
-            $ice = [$gibbs / 1000.0, $enthalpy / 1000.0];
+            $state = Ice::singlePhaseFromPressureAndTemperature($pressure, $temperature);
+            $ice = [$state->specificGibbsEnergy(), $state->specificEnthalpy];
         }
 
         try {
@@ -140,14 +141,7 @@ final class Saturation
             return Water::saturationPressure($temperature);
         }
 
-        $theta = $temperature / WaterConstants::TRIPLE_POINT_TEMPERATURE;
-
-        // Sublimation pressure, IAPWS R14-08(2011) Eq. (6).
-        $pressure = 0.000611657 * exp((
-            -0.212144006e2 * $theta ** 0.333333333e-2
-            + 0.273203819e2 * $theta ** 0.120666667e1
-            - 0.610598130e1 * $theta ** 0.170333333e1
-        ) / $theta);
+        $pressure = Ice::sublimationPressure($temperature);
 
         // That fit is up to about 0.01 % from the equilibrium of the ice and vapor equations
         // used here, which would leave a step where saturated air becomes pure vapor.
@@ -155,7 +149,7 @@ final class Saturation
 
         for ($step = 0; $step < 2; $step++) {
             $vapor = EquationOfState::state($pressure, $temperature, 1.0)->waterChemicalPotential ?? 0.0;
-            $pressure *= exp((Ice::properties(1e6 * $pressure, $temperature)[0] / 1000.0 - $vapor) * $scale);
+            $pressure *= exp((Ice::singlePhaseFromPressureAndTemperature($pressure, $temperature)->specificGibbsEnergy() - $vapor) * $scale);
         }
 
         return $pressure;

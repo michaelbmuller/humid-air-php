@@ -16,7 +16,7 @@ composer require michaelbmuller/humid-air
 ```
 
 The water in the air is calculated with [iapws-95](https://github.com/michaelbmuller/iapws-95-php),
-which G8-10 specifies.
+which G8-10 specifies, and ice with [iapws-ice](https://github.com/michaelbmuller/iapws-ice-php).
 
 ## Usage
 
@@ -85,7 +85,7 @@ water at its triple point. Other sources can use other zero points, so compare d
   air to saturated air. Inputs outside that range throw `HumidAir\Exceptions\OutOfRangeException`,
   as does more water than the air can hold (fog), and a dew point or wet bulb below 193 K.
 - Checked against every verification value in G8-10 (Tables 13, 14, and 15) at 200 K, 300 K, and
-  400 K, and the ice values in IAPWS R10-06(2009) Table 6.
+  400 K. iapws-ice is checked against the ice values in IAPWS R10-06(2009) Table 6.
 - Near atmospheric pressure, from 203 K to 328 K, compared with CoolProp 8.2.0, which uses the
   ASHRAE RP-1485 model: humidity ratios at the same relative humidity agree to within 0.02 %,
   volumes to 0.004 %, dew points to 0.002 K, and wet bulbs to 0.001 K. The models differ more at

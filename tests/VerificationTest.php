@@ -5,7 +5,6 @@ namespace HumidAir\Tests;
 use HumidAir\Equations\CrossVirial;
 use HumidAir\Equations\DryAir;
 use HumidAir\Equations\EquationOfState;
-use HumidAir\Equations\Ice;
 use HumidAir\Equations\WaterVapor;
 use HumidAir\HumidAir;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -176,22 +175,6 @@ class VerificationTest extends TestCase
             [0.672018172e-9, -0.812416406e-12, 0.683147461e-14],
             [-0.200806021e-7, 0.274535403e-9, -0.491763910e-11],
         ];
-    }
-
-    /** IAPWS R10-06(2009) Table 6. */
-    public function test_ice(): void
-    {
-        foreach ([
-            [611.657, 273.16, 0.611784135, -0.333444253966e6, 0.916709492200e3],
-            [101325.0, 273.152519, 0.10134274069e3, -0.333354873637e6, 0.916721463419e3],
-            [1e8, 100.0, -0.222296513088e6, -0.483491635676e6, 0.941678203297e3],
-        ] as [$pressure, $temperature, $gibbs, $enthalpy, $density]) {
-            $ice = Ice::properties($pressure, $temperature);
-
-            $this->assertEqualsWithDelta($gibbs, $ice[0], 1e-6);
-            $this->assertEqualsWithDelta($enthalpy, $ice[1], 1e-5);
-            $this->assertEqualsWithDelta($density, $ice[2], 1e-8);
-        }
     }
 
     private function assertClose(float $expected, mixed $actual, string $name): void
