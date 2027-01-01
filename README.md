@@ -1,5 +1,10 @@
 # Humid Air for PHP
 
+[![Tests](https://github.com/michaelbmuller/humid-air-php/actions/workflows/ci.yml/badge.svg)](https://github.com/michaelbmuller/humid-air-php/actions/workflows/ci.yml)
+[![Latest version](https://img.shields.io/packagist/v/michaelbmuller/humid-air)](https://packagist.org/packages/michaelbmuller/humid-air)
+[![PHP version](https://img.shields.io/packagist/dependency-v/michaelbmuller/humid-air/php)](https://packagist.org/packages/michaelbmuller/humid-air)
+[![License](https://img.shields.io/packagist/l/michaelbmuller/humid-air)](LICENSE)
+
 Properties of humid (moist) air as a real gas, from the IAPWS Guideline on an Equation of State for
 Humid Air in Contact with Seawater and Ice, Consistent with the IAPWS Formulation 2008 for the
 Thermodynamic Properties of Seawater
@@ -43,6 +48,14 @@ HumidAir::fromWetBulb(0.101325, 298.15, 290.0);         // K
 Units are MPa, K, kJ/kg, kJ/(kg·K), m³/kg, kg/m³, and m/s, with isothermal compressibility in 1/MPa
 and isobaric expansivity in 1/K. Subtract 273.15 for °C.
 
+Each `State` has the pressure, temperature, density, specific volume, specific internal energy,
+enthalpy, entropy, isobaric and isochoric heat capacities, speed of sound, isothermal
+compressibility, isobaric expansivity, chemical potential of water (`null` for dry air), and
+composition: `humidityRatio`, `waterMassFraction`, `airMassFraction`, `waterMoleFraction`, and
+`waterPartialPressure`. `relativeHumidity()`, `dewPointTemperature()`, `wetBulbTemperature()`, and
+`specificGibbsEnergy()` are calculated when called; the dew point and wet bulb take a few
+milliseconds each.
+
 ### Per kilogram of humid air or of dry air
 
 The specific properties, such as `specificEnthalpy`, are per kilogram of humid air, as in G8-10.
@@ -65,9 +78,9 @@ water at its triple point. Other sources can use other zero points, so compare d
 
 ## Coverage
 
-- 193 K to 473 K (−80 °C to 200 °C) and up to 5 MPa, from dry air to saturated air. Inputs outside
-  that range throw `HumidAir\Exceptions\OutOfRangeException`, as does more water than the air can
-  hold (fog), and a dew point or wet bulb below 193 K.
+- 193 K to 473 K (−80 °C to 200 °C) and 1e-9 MPa (`Constants::MINIMUM_PRESSURE`) to 5 MPa, from dry
+  air to saturated air. Inputs outside that range throw `HumidAir\Exceptions\OutOfRangeException`,
+  as does more water than the air can hold (fog), and a dew point or wet bulb below 193 K.
 - Checked against every verification value in G8-10 (Tables 13, 14, and 15) at 200 K, 300 K, and
   400 K, and the ice values in IAPWS R10-06(2009) Table 6.
 - Near atmospheric pressure, from 203 K to 328 K, compared with CoolProp 8.2.0, which uses the

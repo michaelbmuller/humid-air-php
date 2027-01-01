@@ -149,7 +149,7 @@ final class HumidAir
         }
 
         if (! ($pressure >= Constants::MINIMUM_PRESSURE && $pressure <= Constants::MAXIMUM_PRESSURE)) {
-            throw new OutOfRangeException('Pressure '.self::number($pressure).' MPa is outside the range of IAPWS G8-10, up to 5 MPa.');
+            throw new OutOfRangeException('Pressure '.self::number($pressure).' MPa is outside the range covered, 1e-9 MPa to 5 MPa.');
         }
     }
 
