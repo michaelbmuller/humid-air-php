@@ -6,6 +6,10 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2027-01-01
+
+First release.
+
 ### Added
 
 - The IAPWS G8-10 equation of state of humid air, verified against its Tables 13, 14, and 15.
@@ -14,3 +18,6 @@ All notable changes to this package are documented here. The format follows
 - Relative humidity, dew point (frost point below freezing), and thermodynamic wet bulb, with
   saturation over ice below freezing from IAPWS R10-06(2009).
 - Properties per kilogram of humid air, with enthalpy, entropy, and volume per kilogram of dry air.
+
+[Unreleased]: https://github.com/michaelbmuller/humid-air-php/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/michaelbmuller/humid-air-php/releases/tag/v0.1.0
