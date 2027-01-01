@@ -1,0 +1,57 @@
+{
+    "name": "michaelbmuller/humid-air",
+    "type": "library",
+    "license": "MIT",
+    "description": "Humid air (moist air) properties for PHP from the IAPWS G8-10 equation of state: density, enthalpy, entropy, heat capacity, speed of sound, relative humidity, dew point, and wet bulb as a real gas, verified against the official IAPWS test values.",
+    "keywords": [
+        "humid air",
+        "moist air",
+        "psychrometrics",
+        "IAPWS",
+        "G8-10",
+        "relative humidity",
+        "dew point",
+        "wet bulb",
+        "thermodynamics"
+    ],
+    "homepage": "https://github.com/michaelbmuller/humid-air",
+    "authors": [
+        {
+            "name": "Michael B Muller"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/michaelbmuller/humid-air/issues",
+        "source": "https://github.com/michaelbmuller/humid-air",
+        "security": "https://github.com/michaelbmuller/humid-air/security/policy"
+    },
+    "require": {
+        "php": "^8.3",
+        "michaelbmuller/iapws-95": "^0.1"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.33",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.5 || ^13.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "HumidAir\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HumidAir\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "format": "pint"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
