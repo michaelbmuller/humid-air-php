@@ -48,6 +48,9 @@ HumidAir::fromWetBulb(0.101325, 298.15, 290.0);         // K
 Units are MPa, K, kJ/kg, kJ/(kg·K), m³/kg, kg/m³, and m/s, with isothermal compressibility in 1/MPa
 and isobaric expansivity in 1/K. Subtract 273.15 for °C.
 
+For inputs and results in other units, such as psia, °F, and Btu/lb, use `HumidAirProperties` in
+[iapws-units](https://github.com/michaelbmuller/iapws-units-php#humid-air), which wraps this package.
+
 Each `State` has the pressure, temperature, density, specific volume, specific internal energy,
 enthalpy, entropy, isobaric and isochoric heat capacities, speed of sound, isothermal
 compressibility, isobaric expansivity, chemical potential of water (`null` for dry air), and
