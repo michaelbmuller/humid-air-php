@@ -2,7 +2,7 @@
 
 ## Reporting incorrect results
 
-Open a [bug report](https://github.com/michaelbmuller/humid-air/issues/new/choose) with the call
+Open a [bug report](https://github.com/michaelbmuller/humid-air-php/issues/new/choose) with the call
 you made, the result, and the value you expected and where it comes from, such as a table in
 IAPWS G8-10 or another humid-air program. Include the package and PHP versions.
 

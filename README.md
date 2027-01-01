@@ -10,7 +10,7 @@ capacities, speed of sound, relative humidity, dew point, and wet bulb.
 composer require michaelbmuller/humid-air
 ```
 
-The water in the air is calculated with [iapws-95](https://github.com/michaelbmuller/iapws-95),
+The water in the air is calculated with [iapws-95](https://github.com/michaelbmuller/iapws-95-php),
 which G8-10 specifies.
 
 ## Usage

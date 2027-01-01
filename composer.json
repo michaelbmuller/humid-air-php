@@ -14,16 +14,16 @@
         "wet bulb",
         "thermodynamics"
     ],
-    "homepage": "https://github.com/michaelbmuller/humid-air",
+    "homepage": "https://github.com/michaelbmuller/humid-air-php",
     "authors": [
         {
             "name": "Michael B Muller"
         }
     ],
     "support": {
-        "issues": "https://github.com/michaelbmuller/humid-air/issues",
-        "source": "https://github.com/michaelbmuller/humid-air",
-        "security": "https://github.com/michaelbmuller/humid-air/security/policy"
+        "issues": "https://github.com/michaelbmuller/humid-air-php/issues",
+        "source": "https://github.com/michaelbmuller/humid-air-php",
+        "security": "https://github.com/michaelbmuller/humid-air-php/security/policy"
     },
     "require": {
         "php": "^8.3",
